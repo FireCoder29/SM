@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171713">
+<title>The Things That Stay — A Book for My Teacher</title>
+<style>
+:root{--paper:#f3ecde;--ink:#2d2a23;--gold:#b99a61}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#171713;color:#eee9dd}
+body{font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 38%,#494332 0,#27251e 42%,#11110f 100%);min-height:100svh}
+button{font:inherit}
+.shell{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px 16px;gap:16px}
+.topbar,.footer{width:min(1120px,96vw);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c9bea8}
+.seal{width:24px;height:24px;border:1px solid #a88d5b;border-radius:50%;display:grid;place-items:center;color:#d2b77e;font:13px Georgia}
+.actions{display:flex;gap:8px}
+.ui-btn{border:1px solid #75684f;background:#242219;color:#eee4d0;padding:9px 13px;cursor:pointer;border-radius:2px;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;transition:background .2s,border-color .2s}
+.ui-btn:hover{background:#403a2c;border-color:#c0a36a}
+.book-wrap{width:min(1040px,96vw);height:min(70svh,650px);min-height:360px;display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 28px 32px #0009);isolation:isolate;overflow:visible}
+#book{touch-action:none;user-select:none;-webkit-user-select:none}
+.stf__parent{max-width:100%!important;max-height:100%!important;margin:auto!important;touch-action:none!important}
+.stf__wrapper{margin:auto!important}
+.stf__block{filter:drop-shadow(0 12px 12px #0005)}
+#book{width:100%;height:100%;margin:auto}
+.stf__parent{margin:auto!important}
+.page{background:var(--paper);color:var(--ink);overflow:hidden;position:relative}
+.page:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 4px,#fff 5px,transparent 6px);mix-blend-mode:soft-light}
+.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#76684c16,transparent 8%,transparent 92%,#76684c14)}
+.page-inner{height:100%;width:100%;padding:clamp(24px,4vw,54px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.eyebrow{font:9px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#99845c;margin-bottom:18px}
+h1,h2,p{margin-top:0}
+.page h2{font-size:clamp(25px,3vw,40px);line-height:1.13;font-weight:normal;margin-bottom:18px}
+.page p{font-size:clamp(13px,1.35vw,16px);line-height:1.8;color:#615a4d;margin-bottom:14px}
+.page .quote{font-size:clamp(22px,2.7vw,36px);line-height:1.3;font-style:italic;color:#4b493e}
+.smallnote{font:italic 13px/1.6 Georgia;color:#88795f}
+.page-no{position:absolute;bottom:20px;right:26px;font:10px Arial,sans-serif;letter-spacing:.15em;color:#9b8b70}
+.left-no{right:auto;left:26px}
+.cover-page{background:linear-gradient(115deg,#112522,#24413a 48%,#142b27);color:#f3ead7;border:1px solid #9c8051}
+.cover-page:before{inset:14px;border:1px solid #b49a67a8;outline:1px solid #b49a6733;outline-offset:5px;opacity:1;background:none}
+.cover-page:after{inset:0 0 0 12px;width:12px;background:linear-gradient(90deg,#0006,#fff1,#0002)}
+.cover-content{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;position:relative;z-index:1}
+.cover-kicker{font:10px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#c9b27c}
+.cover-title{font:normal clamp(36px,5.3vw,62px)/1.04 Georgia;color:#f3ead7;margin:28px 0 20px}
+.rule{width:55px;height:1px;background:#c5a86b;margin:0 auto 20px}
+.cover-sub{font:italic 16px/1.65 Georgia;color:#d6c8ac;max-width:340px}
+.cover-by{margin-top:58px;font:9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c5b68e}
+.photo{height:clamp(145px,24vh,225px);border:9px solid #fffaf0;outline:1px solid #c6b694;box-shadow:0 8px 18px #4d402522;position:relative;background:linear-gradient(135deg,#aaa08d,#d5c9b2 45%,#777b6d);display:grid;place-items:center;text-align:center;overflow:hidden;margin:5px 0 16px}
+.photo span{font:9px/1.6 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:white;text-shadow:0 1px 5px #0009;padding:12px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.caption{text-align:center;font:italic 12px Georgia;color:#82745a}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.photo-pair .photo{height:clamp(100px,15vh,145px);margin:0;border-width:6px}
+.letter{border-top:1px solid #c8b99e;border-bottom:1px solid #c8b99e;padding:14px 0;margin:10px 0}
+.letter p{font-size:clamp(12px,1.2vw,14px)}
+.signature{font:italic 25px "Brush Script MT","Segoe Script",cursive;color:#756342;margin-top:14px}
+.back-cover{background:linear-gradient(115deg,#142b27,#24413a 48%,#112522);color:#f3ead7}
+.back-cover .cover-content{padding:35px}
+.page .en,.page .bn{display:block}
+body.bn .page .en{display:none!important}
+body:not(.bn) .page .bn{display:none!important}
+body.bn .ui-btn .en{display:none!important}
+body:not(.bn) .ui-btn .bn{display:none!important}
+.footer{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#b9ae99}
+.nav{display:flex;align-items:center;gap:8px}
+.nav .ui-btn{font:18px Georgia;width:38px;height:34px;padding:0}
+#status{font:9px Arial,sans-serif;color:#a99d84;letter-spacing:.12em;text-align:center;min-height:12px}
+.hint{font:10px Arial,sans-serif;color:#9f967f;letter-spacing:.08em;text-align:center}
+#loading{font:12px Arial,sans-serif;color:#d4c5a4;letter-spacing:.1em}
+@media(max-width:700px){
+ .shell{min-height:100svh;padding:12px 7px 10px;gap:10px;justify-content:flex-start}
+ .topbar,.footer{width:96vw}
+ .brand{font-size:8px;letter-spacing:.13em}
+ .ui-btn{padding:8px 9px;font-size:9px}
+ .book-wrap{width:96vw;height:clamp(300px,66svh,570px);min-height:300px;max-height:68svh}
+ #book{width:100%;height:100%}
+ .stf__parent{max-width:96vw!important;max-height:100%!important}
+ .page-inner{padding:clamp(15px,4vw,22px) clamp(13px,3.8vw,18px)}
+ .page p{line-height:1.55;font-size:clamp(11px,3.2vw,13px);margin-bottom:10px}
+ .page h2{font-size:clamp(21px,6vw,25px)}
+ .eyebrow{font-size:8px;margin-bottom:10px;letter-spacing:.18em}
+ .photo{height:clamp(105px,20svh,170px);border-width:6px}
+ .photo-pair{gap:7px}
+ .photo-pair .photo{height:clamp(78px,13svh,110px);border-width:5px}
+ .footer{font-size:8px;letter-spacing:.08em}
+ .nav{gap:5px}
+ .nav .ui-btn{width:33px;height:31px}
+ .hint{max-width:94vw;font-size:9px;line-height:1.5}
+}
+@media(max-width:390px){
+ .shell{gap:8px}
+ .book-wrap{height:clamp(280px,63svh,500px);min-height:280px}
+ .page-inner{padding:13px 11px}
+ .page p{font-size:11px;line-height:1.48}
+ .page h2{font-size:21px}
+ .eyebrow{font-size:7px;margin-bottom:8px}
+ .photo{height:clamp(90px,17svh,145px)}
+ .photo-pair .photo{height:clamp(68px,11svh,90px)}
+ .cover-content{padding:20px}
+ .cover-title{font-size:clamp(28px,8vw,40px)}
+ .cover-by{margin-top:28px}
+}
+@media(max-height:520px) and (max-width:900px){
+ .shell{padding-top:6px;gap:6px}
+ .book-wrap{height:68svh;min-height:230px}
+ .footer{min-height:28px}
+ .hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<div class="shell" id="app">
+ <header class="topbar">
+  <div class="brand"><span class="seal">✦</span><span class="en">A PERSONAL TRIBUTE</span><span class="bn">একটি ব্যক্তিগত শ্রদ্ধার্ঘ্য</span></div>
+  <div class="actions">
+   <button class="ui-btn" id="language">বাংলা</button>
+   <button class="ui-btn" id="restart">↺ <span class="en">Restart</span><span class="bn">আবার শুরু</span></button>
+  </div>
+ </header>
+ <main class="book-wrap">
+  <div id="book">
+   <div class="page cover-page" data-density="hard">
+    <div class="cover-content">
+     <div class="cover-kicker en">A BOOK OF GRATITUDE</div><div class="cover-kicker bn">কৃতজ্ঞতার একটি ছোট্ট বই</div>
+     <div class="cover-title en">The Things<br>That Stay</div><div class="cover-title bn">যা থেকে যায়<br>মনে</div>
+     <div class="rule"></div>
+     <div class="cover-sub en">A quiet tribute to a teacher whose lessons reach beyond the classroom.</div>
+     <div class="cover-sub bn">একজন শিক্ষকের প্রতি নীরব শ্রদ্ধা, যাঁর শিক্ষা শ্রেণিকক্ষ ছাড়িয়ে যায়।</div>
+     <div class="cover-by en">A NOTE FROM YOUR STUDENT</div><div class="cover-by bn">আপনার একজন শিক্ষার্থীর পক্ষ থেকে</div>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">01 · A MOMENT TO PAUSE</div><p class="quote">Some people teach a subject.<br>Some quietly shape the way we see the world.</p><p>And sometimes, we only understand the value of those moments when we look back.</p><p class="smallnote">This little book is a way of saying what ordinary days do not always let us say.</p></div>
+     <div class="bn"><div class="eyebrow">০১ · একটু থেমে দেখা</div><p class="quote">কেউ পড়ান একটি বিষয়। আবার কেউ নীরবে বদলে দেন আমাদের ভাবনার জগৎ।</p><p>কিছু মুহূর্তের মূল্য আমরা বুঝতে পারি, যখন ফিরে তাকাই।</p><p class="smallnote">সাধারণ দিনের ব্যস্ততায় যা বলা হয় না, এই ছোট্ট বইটি সেই কথাই বলার চেষ্টা।</p></div>
+     <span class="page-no left-no">01</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">02 · THE CLASSROOM</div><div class="photo" data-photo="classroom"><span>CLASSROOM PHOTO<br>ADD YOUR OWN IMAGE</span></div><div class="caption">A familiar room. Lessons that stay long after the bell.</div><p>There was always more to a lesson than what was written on the board.</p></div>
+     <div class="bn"><div class="eyebrow">০২ · শ্রেণিকক্ষ</div><div class="photo" data-photo="classroom"><span>শ্রেণিকক্ষের ছবি<br>এখানে নিজের ছবি বসান</span></div><div class="caption">চেনা একটি ঘর। ঘণ্টা বাজার পরেও থেকে যাওয়া শিক্ষা।</div><p>বোর্ডে লেখা কথার বাইরেও প্রতিটি পাঠে অনেক কিছু ছিল।</p></div>
+     <span class="page-no">02</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">03 · THE LITTLE MOMENTS</div><p class="quote">It is often the smallest moments that become our favourite memories.</p><p>A kind word. A patient explanation. A calm presence when the room feels full of noise.</p><p class="smallnote">Not every meaningful moment announces itself.</p></div>
+     <div class="bn"><div class="eyebrow">০৩ · ছোট ছোট মুহূর্ত</div><p class="quote">অনেক সময় ছোট ছোট মুহূর্তই হয়ে ওঠে সবচেয়ে প্রিয় স্মৃতি।</p><p>একটি ভালো কথা। ধৈর্য নিয়ে বুঝিয়ে দেওয়া। চারপাশে কোলাহল থাকলেও শান্ত থাকা।</p><p class="smallnote">গুরুত্বপূর্ণ প্রতিটি মুহূর্ত নিজেকে প্রকাশ করে না।</p></div>
+     <span class="page-no left-no">03</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">04 · A MEMORY, KEPT</div><div class="photo-pair"><div class="photo" data-photo="memory1"><span>PHOTO 01</span></div><div class="photo" data-photo="memory2"><span>PHOTO 02</span></div></div><div class="photo" data-photo="memory3" style="height:clamp(95px,15vh,140px)"><span>ANOTHER MOMENT TO REMEMBER</span></div><p class="smallnote">A few frames from moments I am glad I got to keep.</p></div>
+     <div class="bn"><div class="eyebrow">০৪ · যত্নে রাখা স্মৃতি</div><div class="photo-pair"><div class="photo" data-photo="memory1"><span>ছবি ০১</span></div><div class="photo" data-photo="memory2"><span>ছবি ০২</span></div></div><div class="photo" data-photo="memory3" style="height:clamp(95px,15vh,140px)"><span>মনে রাখার মতো আরেকটি মুহূর্ত</span></div><p class="smallnote">কিছু মুহূর্তের ছবি, যেগুলো ধরে রাখতে পেরে ভালো লাগে।</p></div>
+     <span class="page-no">04</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">05 · BEYOND THE LESSON</div><p>What I will remember is not only what I learned, but also the way you taught: with patience, thoughtfulness and a steady calm.</p><p>Those qualities make a difference in ways that are not always visible straight away.</p><p class="quote">Thank you for making learning feel meaningful.</p></div>
+     <div class="bn"><div class="eyebrow">০৫ · পাঠের বাইরেও</div><p>আমি শুধু কী শিখেছি তা নয়, কীভাবে শিখেছি সেটিও মনে রাখব—আপনার ধৈর্য, বিবেচনা ও স্থির শান্তভাবের মাধ্যমে।</p><p>এই গুণগুলো এমনভাবে প্রভাব ফেলে, যা সবসময় সঙ্গে সঙ্গে বোঝা যায় না।</p><p class="quote">শেখাকে অর্থবহ করে তোলার জন্য ধন্যবাদ।</p></div>
+     <span class="page-no left-no">05</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">06 · A FEW WORDS, PERSONALLY</div><h2>Dear Sir,</h2><div class="letter"><p>Thank you for being a teacher whose presence makes a difference. I may not remember every lesson word for word, but I will remember the guidance, the patience and the moments that helped me grow.</p><p>I feel fortunate to have been your student. I hope you know how much your effort is appreciated.</p></div><p class="smallnote">With respect and gratitude,</p><div class="signature">Your student</div></div>
+     <div class="bn"><div class="eyebrow">০৬ · ব্যক্তিগত কিছু কথা</div><h2>প্রিয় স্যার,</h2><div class="letter"><p>এমন একজন শিক্ষক হওয়ার জন্য ধন্যবাদ, যাঁর উপস্থিতি সত্যিই পার্থক্য গড়ে দেয়। হয়তো প্রতিটি পাঠ হুবহু মনে থাকবে না, কিন্তু আপনার দিকনির্দেশনা, ধৈর্য আর বেড়ে উঠতে সাহায্য করা মুহূর্তগুলো মনে থাকবে।</p><p>আপনার শিক্ষার্থী হতে পেরে আমি কৃতজ্ঞ। আশা করি, আপনার পরিশ্রম কতটা মূল্যবান, তা আপনি জানেন।</p></div><p class="smallnote">শ্রদ্ধা ও কৃতজ্ঞতায়,</p><div class="signature">আপনার শিক্ষার্থী</div></div>
+     <span class="page-no">06</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner">
+     <div class="en"><div class="eyebrow">07 · WHAT REMAINS</div><div class="photo" data-photo="together"><span>YOUR PHOTO WITH SIR<br>A FAVOURITE MEMORY</span></div><p class="quote">The school day ends.<br>The influence does not.</p></div>
+     <div class="bn"><div class="eyebrow">০৭ · যা থেকে যায়</div><div class="photo" data-photo="together"><span>স্যারের সঙ্গে আপনার ছবি<br>একটি প্রিয় স্মৃতি</span></div><p class="quote">স্কুলের দিন শেষ হয়।<br>প্রভাব থেকে যায়।</p></div>
+     <span class="page-no left-no">07</span>
+    </div>
+   </div>
+
+   <div class="page">
+    <div class="page-inner" style="text-align:center;align-items:center">
+     <div class="en"><div class="eyebrow">08 · WITH GRATITUDE</div><h2 style="font-size:clamp(38px,5vw,60px)">Thank<br>you, Sir.</h2><div class="rule"></div><p style="max-width:280px">For the lessons, the patience, and the quiet ways you make a difference.</p><p class="smallnote">Some things stay with us.</p><div class="signature">Always remembered.</div></div>
+     <div class="bn"><div class="eyebrow">০৮ · কৃতজ্ঞতায়</div><h2 style="font-size:clamp(38px,5vw,60px)">ধন্যবাদ,<br>স্যার।</h2><div class="rule"></div><p style="max-width:280px">আপনার শিক্ষা, ধৈর্য এবং নীরবে প্রভাব রাখার জন্য।</p><p class="smallnote">কিছু বিষয় আমাদের সঙ্গে থেকে যায়।</p><div class="signature">সবসময় স্মরণে।</div></div>
+     <span class="page-no">08</span>
+    </div>
+   </div>
+
+   <div class="page back-cover" data-density="hard">
+    <div class="cover-content">
+     <div class="cover-kicker en">A LASTING NOTE</div><div class="cover-kicker bn">একটি থেকে যাওয়া কথা</div>
+     <div class="cover-title en" style="font-size:clamp(28px,4vw,44px)">Some lessons<br>stay with us.</div>
+     <div class="cover-title bn" style="font-size:clamp(28px,4vw,44px)">কিছু শিক্ষা<br>মনে থেকে যায়।</div>
+     <div class="rule"></div>
+     <div class="cover-sub en">With respect, always.</div><div class="cover-sub bn">সবসময় শ্রদ্ধার সঙ্গে।</div>
+    </div>
+   </div>
+  </div>
+ </main>
+ <footer class="footer">
+  <div id="pageCount">COVER</div>
+  <div class="nav">
+   <button class="ui-btn" id="prev" aria-label="Previous page" disabled>‹</button>
+   <button class="ui-btn" id="next" aria-label="Next page">›</button>
+  </div>
+ </footer>
+ <div id="status"></div>
+ <div class="hint"><span class="en">Grab a page corner and drag · Touch and swipe on mobile</span><span class="bn">পাতার কোণা ধরে টানুন · মোবাইলে স্পর্শ করে সোয়াইপ করুন</span></div>
+ <div id="loading">Preparing the book…</div>
+</div>
+<script>
+(() => {
+  'use strict';
+
+  const bookEl = document.getElementById('book');
+  const loading = document.getElementById('loading');
+  const status = document.getElementById('status');
+  const pageCount = document.getElementById('pageCount');
+  const previousButton = document.getElementById('prev');
+  const nextButton = document.getElementById('next');
+  const totalPages = bookEl.querySelectorAll('.page').length;
+
+  let pageFlip = null;
+  let isReady = false;
+  let lastIndex = 0;
+
+  function setControls(index) {
+    const safeIndex = Math.max(0, Math.min(totalPages - 1, Number(index) || 0));
+    lastIndex = safeIndex;
+    pageCount.textContent = safeIndex === 0
+      ? 'COVER'
+      : `PAGE ${safeIndex + 1} / ${totalPages}`;
+    previousButton.disabled = !isReady || safeIndex <= 0;
+    nextButton.disabled = !isReady || safeIndex >= totalPages - 1;
+  }
+
+  function showLoadError() {
+    loading.style.display = 'block';
+    loading.textContent = 'The book engine could not load. Please check your internet connection and refresh.';
+    status.textContent = 'FLIPBOOK ENGINE UNAVAILABLE';
+    previousButton.disabled = true;
+    nextButton.disabled = true;
+  }
+
+  function startBookEngine() {
+    if (!window.St || typeof window.St.PageFlip !== 'function') {
+      showLoadError();
+      return;
+    }
+
+    try {
+      pageFlip = new window.St.PageFlip(bookEl, {
+        width: 420,
+        height: 560,
+        size: 'stretch',
+        minWidth: 210,
+        maxWidth: 500,
+        minHeight: 280,
+        maxHeight: 650,
+        drawShadow: true,
+        flippingTime: 1050,
+        usePortrait: true,
+        startZIndex: 0,
+        startPage: 0,
+        autoSize: true,
+        maxShadowOpacity: 0.48,
+        showCover: true,
+        mobileScrollSupport: true,
+        clickEventForward: true,
+        useMouseEvents: true,
+        swipeDistance: 42,
+        showPageCorners: true,
+        disableFlipByClick: true
+      });
+
+      // Register events BEFORE loading the HTML pages. The library emits
+      // its init event while loadFromHTML is running.
+      pageFlip.on('init', event => {
+        isReady = true;
+        loading.style.display = 'none';
+        status.textContent = '';
+        setControls(event && event.data ? event.data.page : 0);
+      });
+
+      pageFlip.on('flip', event => {
+        const index = event && typeof event.data === 'number'
+          ? event.data
+          : pageFlip.getCurrentPageIndex();
+        setControls(index);
+        status.textContent = '';
+      });
+
+      pageFlip.on('changeOrientation', () => {
+        // Let the engine finish its own orientation layout before controls update.
+        requestAnimationFrame(() => setControls(pageFlip.getCurrentPageIndex()));
+      });
+
+      pageFlip.on('changeState', event => {
+        const state = event && event.data;
+        status.textContent = state === 'user_fold' ? 'TURNING PAGE…' : '';
+      });
+
+      pageFlip.loadFromHTML(bookEl.querySelectorAll('.page'));
+
+      // Safety fallback in case a build does not emit init for a cached document.
+      window.setTimeout(() => {
+        if (!isReady && pageFlip) {
+          isReady = true;
+          loading.style.display = 'none';
+          setControls(pageFlip.getCurrentPageIndex());
+        }
+      }, 1800);
+    } catch (error) {
+      showLoadError();
+    }
+  }
+
+  function loadEngine(url, onFailure) {
+    const script = document.createElement('script');
+    script.src = url;
+    script.async = true;
+    script.onload = startBookEngine;
+    script.onerror = onFailure;
+    document.head.appendChild(script);
+  }
+
+  // If a drag starts on the book but the mouse is released outside it,
+  // forward a release to the book so the page cannot remain attached to the cursor.
+  let forwardingRelease = false;
+  document.addEventListener('mouseup', event => {
+    if (!pageFlip || forwardingRelease || bookEl.contains(event.target)) return;
+    forwardingRelease = true;
+    bookEl.dispatchEvent(new MouseEvent('mouseup', {
+      bubbles: true,
+      cancelable: true,
+      view: window,
+      clientX: event.clientX,
+      clientY: event.clientY
+    }));
+    forwardingRelease = false;
+    status.textContent = '';
+  }, true);
+
+  window.addEventListener('blur', () => {
+    status.textContent = '';
+  });
+
+  // Pinned version for reproducible behaviour, with a second CDN as fallback.
+  loadEngine(
+    'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js',
+    () => loadEngine(
+      'https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.js',
+      showLoadError
+    )
+  );
+
+  document.getElementById('language').addEventListener('click', () => {
+    document.body.classList.toggle('bn');
+    document.getElementById('language').textContent =
+      document.body.classList.contains('bn') ? 'English' : 'বাংলা';
+  });
+
+  document.getElementById('restart').addEventListener('click', () => {
+    if (isReady && pageFlip) {
+      pageFlip.turnToPage(0);
+      setControls(0);
+    }
+  });
+
+  previousButton.addEventListener('click', () => {
+    if (isReady && pageFlip && lastIndex > 0) pageFlip.flipPrev('bottom');
+  });
+
+  nextButton.addEventListener('click', () => {
+    if (isReady && pageFlip && lastIndex < totalPages - 1) pageFlip.flipNext('bottom');
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!isReady || !pageFlip) return;
+    if (event.key === 'ArrowRight' && lastIndex < totalPages - 1) {
+      pageFlip.flipNext('bottom');
+    } else if (event.key === 'ArrowLeft' && lastIndex > 0) {
+      pageFlip.flipPrev('bottom');
+    }
+  });
+
+  setControls(0);
+})();
+</script>
+</body>
+</html>
